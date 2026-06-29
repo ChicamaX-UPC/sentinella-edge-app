@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-RABBITMQ_URL = os.getenv("RABBITMQ_URL", "amqp://guest:guest@localhost:5672")
+GATEWAY_URL = os.getenv("GATEWAY_URL", "http://localhost:5001")
 NODE_ID = os.getenv("NODE_ID", "")
 
 PORT = int(os.getenv("PORT", 5000))
