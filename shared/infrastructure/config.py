@@ -14,5 +14,7 @@ EDGE_DEBUG = os.getenv("EDGE_DEBUG", "true").lower() == "true"
 READINGS_FLUSH_SECONDS = int(os.getenv("READINGS_FLUSH_SECONDS", 5))
 READINGS_FLUSH_BATCH_SIZE = int(os.getenv("READINGS_FLUSH_BATCH_SIZE", 50))
 
-INCLINATION_CRITICAL_THRESHOLD = float(os.getenv("INCLINATION_CRITICAL_THRESHOLD", 15.0))
-PLUVIOMETER_CRITICAL_THRESHOLD = float(os.getenv("PLUVIOMETER_CRITICAL_THRESHOLD", 70.0))
+# tilt_deg llega como desviacion (deformacion) respecto a la linea base calibrada
+# en el firmware, no como angulo absoluto -- por eso el umbral es bajo (grados).
+INCLINATION_CRITICAL_THRESHOLD = float(os.getenv("INCLINATION_CRITICAL_THRESHOLD", 5.0))
+PLUVIOMETER_CRITICAL_THRESHOLD = float(os.getenv("PLUVIOMETER_CRITICAL_THRESHOLD", 50.0))
